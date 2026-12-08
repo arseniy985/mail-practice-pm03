@@ -1,0 +1,11 @@
+internal/
+runtime/
+backups/
+*.log
+*.pid
+*.sqlite*
+__pycache__/
+.env
+!*.example
+Thumbs.db
+~$*
