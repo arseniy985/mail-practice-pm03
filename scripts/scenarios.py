@@ -9,6 +9,7 @@ import json
 import shutil
 import time
 from datetime import datetime, timezone
+from contextlib import closing
 
 ROOT = Path(__file__).resolve().parents[1]
 stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
@@ -19,7 +20,7 @@ with smtplib.SMTP('127.0.0.1', 11025, timeout=10) as smtp:
         start = time.perf_counter()
         smtp.sendmail('teacher@example.test', ['student@example.test'], raw)
         result['operations'].append({'operation': f'SMTP message-{i}', 'milliseconds': round((time.perf_counter()-start)*1000, 3), 'bytes': len(raw), 'accepted': True})
-with poplib.POP3('127.0.0.1', 11110, timeout=10) as pop:
+with closing(poplib.POP3('127.0.0.1', 11110, timeout=10)) as pop:
     pop.user('student')
     pop.pass_('practice-local-only')
     count, size = pop.stat()
@@ -33,6 +34,7 @@ with poplib.POP3('127.0.0.1', 11110, timeout=10) as pop:
             found[str(msg['Message-ID'])] = str(msg['Subject'])
             for part in msg.iter_attachments():
                 result['attachment_preserved'] = part.get_payload(decode=True) == (ROOT/'data'/'plan.txt').read_bytes()
+    pop.quit()
     result['retrieved'] = found
 assert len(found) == 3, 'POP3 не вернул все три учебных письма'
 assert result.get('attachment_preserved'), 'Изменилось вложение'

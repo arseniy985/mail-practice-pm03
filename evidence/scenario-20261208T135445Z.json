@@ -1,0 +1,34 @@
+{
+  "run_utc": "20261208T135445Z",
+  "scope": "loopback SMTP/POP3; не нагрузочный тест клиента",
+  "operations": [
+    {
+      "operation": "SMTP message-1",
+      "milliseconds": 2.533,
+      "bytes": 1074,
+      "accepted": true
+    },
+    {
+      "operation": "SMTP message-2",
+      "milliseconds": 1.439,
+      "bytes": 616,
+      "accepted": true
+    },
+    {
+      "operation": "SMTP message-3",
+      "milliseconds": 1.143,
+      "bytes": 608,
+      "accepted": true
+    }
+  ],
+  "server_messages": 9,
+  "attachment_preserved": true,
+  "retrieved": {
+    "<practice-3@example.test>": "Срок сдачи отчёта",
+    "<practice-2@example.test>": "Встреча по проекту",
+    "<practice-1@example.test>": "План учебной практики"
+  },
+  "mbox_sha256": "cf239613414757bcc1bee1b49e44d68fece83a63baef726eb65d7bd9f6a93d6e",
+  "backup_restore_identical": true,
+  "limitations": "Скопирован учебный MBOX, не весь профиль; безопасность TLS и производительность GUI не измерялись."
+}

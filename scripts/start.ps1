@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $practiceRoot = Split-Path $PSScriptRoot -Parent
 $runtime = Join-Path $practiceRoot 'runtime'
 New-Item -ItemType Directory -Force $runtime | Out-Null

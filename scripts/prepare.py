@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 DATA.mkdir(exist_ok=True)
 attachment = 'План практики\n1. Исследование ОС\n2. Почтовый стенд\n3. Проверка и отчёт\n'
-(DATA / 'plan.txt').write_text(attachment, encoding='utf-8')
+(DATA / 'plan.txt').write_bytes(attachment.encode('utf-8'))
 subjects = ['План учебной практики', 'Встреча по проекту', 'Срок сдачи отчёта']
 bodies = ['Направляю план учебной практики. Файл приложен к письму.',
           'Консультация по почтовой системе назначена на 10 декабря в 14:00. Учебный пример.',

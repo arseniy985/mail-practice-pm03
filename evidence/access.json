@@ -1,0 +1,42 @@
+[
+  {
+    "FileSystemRights": 2032127,
+    "AccessControlType": 0,
+    "IsInherited": true
+  },
+  {
+    "FileSystemRights": 268435456,
+    "AccessControlType": 0,
+    "IsInherited": true
+  },
+  {
+    "FileSystemRights": 2032127,
+    "AccessControlType": 0,
+    "IsInherited": true
+  },
+  {
+    "FileSystemRights": 268435456,
+    "AccessControlType": 0,
+    "IsInherited": true
+  },
+  {
+    "FileSystemRights": 1245631,
+    "AccessControlType": 0,
+    "IsInherited": true
+  },
+  {
+    "FileSystemRights": -536805376,
+    "AccessControlType": 0,
+    "IsInherited": true
+  },
+  {
+    "FileSystemRights": 1179817,
+    "AccessControlType": 0,
+    "IsInherited": true
+  },
+  {
+    "FileSystemRights": -1610612736,
+    "AccessControlType": 0,
+    "IsInherited": true
+  }
+]

@@ -1,0 +1,77 @@
+[
+  {
+    "Name": "thunderbird.exe",
+    "ProcessId": 23344,
+    "WorkingSetSize": 287920128
+  },
+  {
+    "Name": "thunderbird.exe",
+    "ProcessId": 19672,
+    "WorkingSetSize": 363315200
+  },
+  {
+    "Name": "thunderbird.exe",
+    "ProcessId": 21380,
+    "WorkingSetSize": 30380032
+  },
+  {
+    "Name": "thunderbird.exe",
+    "ProcessId": 20972,
+    "WorkingSetSize": 72802304
+  },
+  {
+    "Name": "thunderbird.exe",
+    "ProcessId": 3584,
+    "WorkingSetSize": 85028864
+  },
+  {
+    "Name": "thunderbird.exe",
+    "ProcessId": 18004,
+    "WorkingSetSize": 73105408
+  },
+  {
+    "Name": "mailpit.exe",
+    "ProcessId": 4924,
+    "WorkingSetSize": 84406272
+  },
+  {
+    "Name": "thunderbird.exe",
+    "ProcessId": 21640,
+    "WorkingSetSize": 280727552
+  },
+  {
+    "Name": "r7organizer.exe",
+    "ProcessId": 22820,
+    "WorkingSetSize": 230588416
+  },
+  {
+    "Name": "thunderbird.exe",
+    "ProcessId": 12584,
+    "WorkingSetSize": 174841856
+  },
+  {
+    "Name": "thunderbird.exe",
+    "ProcessId": 24704,
+    "WorkingSetSize": 32989184
+  },
+  {
+    "Name": "r7organizer.exe",
+    "ProcessId": 24652,
+    "WorkingSetSize": 82329600
+  },
+  {
+    "Name": "thunderbird.exe",
+    "ProcessId": 24660,
+    "WorkingSetSize": 72425472
+  },
+  {
+    "Name": "r7organizer.exe",
+    "ProcessId": 25496,
+    "WorkingSetSize": 44564480
+  },
+  {
+    "Name": "thunderbird.exe",
+    "ProcessId": 26148,
+    "WorkingSetSize": 71098368
+  }
+]
