@@ -1,0 +1,50 @@
+﻿[
+    {
+        "Principal":  "BUILTIN\\Администраторы",
+        "Rights":  "FullControl",
+        "Type":  "Allow",
+        "Inherited":  true
+    },
+    {
+        "Principal":  "BUILTIN\\Администраторы",
+        "Rights":  "268435456",
+        "Type":  "Allow",
+        "Inherited":  true
+    },
+    {
+        "Principal":  "NT AUTHORITY\\СИСТЕМА",
+        "Rights":  "FullControl",
+        "Type":  "Allow",
+        "Inherited":  true
+    },
+    {
+        "Principal":  "NT AUTHORITY\\СИСТЕМА",
+        "Rights":  "268435456",
+        "Type":  "Allow",
+        "Inherited":  true
+    },
+    {
+        "Principal":  "NT AUTHORITY\\Прошедшие проверку",
+        "Rights":  "Modify, Synchronize",
+        "Type":  "Allow",
+        "Inherited":  true
+    },
+    {
+        "Principal":  "NT AUTHORITY\\Прошедшие проверку",
+        "Rights":  "-536805376",
+        "Type":  "Allow",
+        "Inherited":  true
+    },
+    {
+        "Principal":  "BUILTIN\\Пользователи",
+        "Rights":  "ReadAndExecute, Synchronize",
+        "Type":  "Allow",
+        "Inherited":  true
+    },
+    {
+        "Principal":  "BUILTIN\\Пользователи",
+        "Rights":  "-1610612736",
+        "Type":  "Allow",
+        "Inherited":  true
+    }
+]

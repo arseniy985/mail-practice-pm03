@@ -1,8 +1,8 @@
-{
-  "Caption": "Майкрософт Windows 11 Pro для рабочих станций",
-  "Version": "10.0.22000",
-  "BuildNumber": "22000",
-  "OSArchitecture": "64-разрядная",
-  "TotalVisibleMemorySize": 16726912,
-  "FreePhysicalMemory": 2541896
+﻿{
+    "Caption":  "Майкрософт Windows 11 Pro для рабочих станций",
+    "Version":  "10.0.22000",
+    "BuildNumber":  "22000",
+    "OSArchitecture":  "64-разрядная",
+    "TotalVisibleMemorySize":  16726912,
+    "FreePhysicalMemory":  1518592
 }
