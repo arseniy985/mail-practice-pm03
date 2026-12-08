@@ -67,14 +67,13 @@ def p(text):
     para=doc.add_paragraph(text)
     para.alignment=WD_ALIGN_PARAGRAPH.JUSTIFY
     if pending_page:
-        para.paragraph_format.page_break_before=True
+        para.paragraph_format.keep_together=False
         pending_page=False
     return para
 def heading(text,level=1,center=False):
     global pending_page
     para=doc.add_paragraph(text.upper() if center else text,f'Heading {level}')
     if pending_page:
-        para.paragraph_format.page_break_before=True
         pending_page=False
     if center:
         para.alignment=WD_ALIGN_PARAGRAPH.CENTER
@@ -84,26 +83,46 @@ def paragraphs(values):
     for text in values:p(text)
 def image_page(path,caption):
     global pending_page
+    doc.paragraphs[-1].paragraph_format.keep_with_next=True
     para=doc.add_paragraph()
     para.paragraph_format.first_line_indent=Cm(0)
-    para.paragraph_format.page_break_before=True
+    para.paragraph_format.page_break_before=False
     para.paragraph_format.line_spacing=1
-    para.paragraph_format.space_before=Pt(0)
-    para.paragraph_format.space_after=Pt(12)
+    para.paragraph_format.space_before=Pt(10)
+    para.paragraph_format.space_after=Pt(8)
     para.paragraph_format.keep_with_next=True
     para.alignment=WD_ALIGN_PARAGRAPH.CENTER
     im=Image.open(path)
-    width=min(16.5,21.5*im.width/im.height)
+    width=min(16.5,14*im.width/im.height)
+    if path.name=='tb-read-cropped.png':
+        width=min(width,14)
     para.add_run().add_picture(str(path),width=Cm(width))
     caption=caption.replace(', фрагменты окна','').replace(', фрагмент окна','')
+    caption=caption.replace('Чтение письма и панель вложений Thunderbird','Письмо с планом учебной практики в Thunderbird')
     cap=doc.add_paragraph(caption,'Caption');cap.alignment=WD_ALIGN_PARAGRAPH.CENTER
     cap.paragraph_format.space_before=Pt(6)
-    cap.paragraph_format.space_after=Pt(0)
-    cap.paragraph_format.keep_with_next=False
+    cap.paragraph_format.space_after=Pt(10)
+    cap.paragraph_format.keep_with_next=True
     pending_page=True
 
 def picture(name,caption,crop_height=None,footer_fragment=False):
-    image_page(ROOT/'evidence'/name,caption)
+    source=ROOT/'evidence'/name
+    im=Image.open(source)
+    boxes={
+        'tb-folder.jpg':(45,45,635,310),
+        'tb-search.jpg':(45,45,635,280),
+        'tb-read.jpg':(632,45,1282,280),
+        'r7-read.jpg':(236,65,1026,470),
+    }
+    if name in boxes:
+        im=im.crop(boxes[name])
+    else:
+        bbox=im.convert('L').point(lambda value:255 if value<240 else 0).getbbox()
+        if bbox:
+            im=im.crop((max(0,bbox[0]-10),max(0,bbox[1]-10),min(im.width,bbox[2]+10),min(im.height,bbox[3]+10)))
+    cropped=ASSETS/(source.stem+'-cropped.png')
+    im.save(cropped)
+    image_page(cropped,caption)
 
 def table(number,title,rows,widths,chunks=6):
     global pending_page
@@ -164,7 +183,10 @@ flow='''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="910" viewBo
 subprocess.run([r'C:\Program Files\Google\Chrome\Application\chrome.exe','--headless=new','--disable-gpu','--no-first-run','--user-data-dir='+str(ROOT/'internal'/'chrome-flow'),'--screenshot='+str(ASSETS/'flow.png'),'--window-size=1000,950',(OUT/'flow.svg').as_uri()],capture_output=True,check=True,timeout=40)
 image_page(ASSETS/'flow.png','Рисунок 4 – Блок-схема отправки учебного сообщения')
 paragraphs(T.PRODUCT[6:10]);picture('tb-folder.jpg','Рисунок 5 – Три импортированных письма в Thunderbird, фрагмент окна',370)
-paragraphs(T.PRODUCT[10:11]);picture('tb-read.jpg','Рисунок 6 – Чтение письма и панель вложений Thunderbird, фрагменты окна',365,True)
+p('Исходный снимок всего окна сохранён в evidence/tb-folder.jpg.')
+p('Открыто письмо «План учебной практики»: показаны отправитель, получатель, русская тема и текст. Вложение plan.txt имеет размер 124 байта. Письмо помечено прочитанным. Результат чтения приведён на рисунке 6.')
+picture('tb-read.jpg','Рисунок 6 – Чтение письма и панель вложений Thunderbird, фрагменты окна',365,True)
+p('Полный снимок с панелью вложения сохранён в evidence/tb-read.jpg, исходное письмо в data/message-1.eml.')
 paragraphs(T.PRODUCT[11:12]);picture('tb-search.jpg','Рисунок 7 – Один результат быстрого фильтра Thunderbird, фрагмент окна',370)
 paragraphs(T.PRODUCT[12:]);paragraphs(T.QUALITY[:1])
 table(3,'Оценка по модели ГОСТ Р ИСО/МЭК 25010-2015',T.QUALITY_TABLE,[3.5,7.2,5.8],4)
@@ -180,10 +202,11 @@ heading('3 Установка и настройка системы контро�
 heading('3.1 Установка и настройка Git',2);paragraphs(T.GIT_SETUP)
 heading('3.2 Работа с репозиторием',2);paragraphs(T.GIT_WORK[:1])
 table(5,'Коммиты и объединение ветки',T.GIT_TABLE,[3.2,13.3],6)
-paragraphs(T.GIT_WORK[1:])
+paragraphs(T.GIT_WORK[1:-1])
 p('Рисунок 9 показывает фактический вывод git --version, локальной конфигурации, git log, git status и сведений об удалённом репозитории на этапе подготовки отчёта. Вывод сохранён в evidence/git-commands.txt; снимок получен в локальном просмотрщике.')
 if (ROOT/'evidence/git-commands.png').exists():
     picture('git-commands.png','Рисунок 9 – История, состояние Git и удалённый репозиторий',1450)
+paragraphs(T.GIT_WORK[-1:])
 heading('Заключение',center=True);paragraphs(T.CONCLUSION)
 heading('Список источников и литературы',center=True)
 for i,(title,url) in enumerate(T.SOURCES,1):
@@ -203,7 +226,7 @@ scenario=json.loads((ROOT/'evidence/scenario-20261208T135445Z.json').read_text(e
 paragraphs([
 'Сетевой протокол выполнен 08.12.2026 в 13:54:45 UTC, то есть 16:54:45 по московскому времени. В нём три успешные отправки размером 1 074, 616 и 608 байт. Веб-интерфейс Mailpit использует порт 18025; POP3 11110. В результате POP3 обнаружены все три ожидаемых идентификатора. Исходный протокол хранится в JSON, а описание проверок в docs/TEST-CASES.md.',
 'Восстановление проверено в отдельном каталоге runtime/restore; копия находится в backups. В Git публикуется контрольная сумма и исходный учебный MBOX, а не изменяемая резервная папка. Проверка не затрагивала реальную почту и не моделировала отказ физического носителя.',
-'Для диагностики ОС использованы scripts/collect.ps1 и scripts/build_evidence.py. Три PNG получены настоящим снимком браузерного отображения локальных HTML. Подписи прямо указывают тип просмотрщика. Личные имена учётных записей исключены из диагностических данных; состав групп и разрешений сохранён. Полные снимки почтовых клиентов находятся в evidence; в основной части они размещены отдельно от текста без изменения содержимого.'
+'Для диагностики ОС использованы scripts/collect.ps1 и scripts/build_evidence.py. Три PNG получены настоящим снимком браузерного отображения локальных HTML. Подписи прямо указывают тип просмотрщика. Личные имена учётных записей исключены из диагностических данных; состав групп и разрешений сохранён. Полные снимки почтовых клиентов находятся в evidence; в основной части обрезаны пустые области, содержимое видимых областей не изменено.'
 ])
 heading('Приложение В',center=True)
 p('Соответствие заданию и использование ИИ')
