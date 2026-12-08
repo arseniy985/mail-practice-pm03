@@ -10,6 +10,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from PIL import Image
 import report_text as T
+from title_page import add_title
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT/'docs'
@@ -169,8 +170,8 @@ def table(number,title,rows,widths,chunks=6):
                         run.font.name='Times New Roman';run.font.size=Pt(12)
         doc.add_paragraph()
 
-# Первая страница намеренно оставлена пустой по просьбе автора.
-doc.add_paragraph()
+# Титульная страница по приложению Б, адаптированная к отчёту по практике.
+add_title(doc)
 doc.add_page_break()
 contents=doc.add_paragraph('СОДЕРЖАНИЕ')
 contents.alignment=WD_ALIGN_PARAGRAPH.CENTER
