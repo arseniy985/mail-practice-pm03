@@ -1,0 +1,17 @@
+﻿[
+    {
+        "LocalAddress":  "127.0.0.1",
+        "LocalPort":  18025,
+        "State":  "Listen"
+    },
+    {
+        "LocalAddress":  "127.0.0.1",
+        "LocalPort":  11110,
+        "State":  "Listen"
+    },
+    {
+        "LocalAddress":  "127.0.0.1",
+        "LocalPort":  11025,
+        "State":  "Listen"
+    }
+]

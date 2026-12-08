@@ -1,5 +1,5 @@
-{
-  "Name": "AMD Ryzen 7 3800X 8-Core Processor             ",
-  "NumberOfCores": 8,
-  "NumberOfLogicalProcessors": 16
+﻿{
+    "Name":  "AMD Ryzen 7 3800X 8-Core Processor             ",
+    "NumberOfCores":  8,
+    "NumberOfLogicalProcessors":  16
 }
