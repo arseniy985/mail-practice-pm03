@@ -12,10 +12,20 @@ def table(rows):
         rows = [{'Показатель': k, 'Значение': v} for k,v in rows.items()]
     keys = list(rows[0])
     return '<table><tr>'+''.join('<th>'+html.escape(k)+'</th>' for k in keys)+'</tr>'+''.join('<tr>'+''.join('<td>'+html.escape(str(row[k]))+'</td>' for k in keys)+'</tr>' for row in rows)+'</table>'
+os_data,cpu_data,disk_data=load('os.json'),load('cpu.json'),load('disk.json')
+version_rows=[
+    {'Показатель':'Операционная система','Значение':os_data['Caption']},
+    {'Показатель':'Версия и архитектура','Значение':os_data['Version']+'; '+os_data['OSArchitecture']},
+    {'Показатель':'Процессор','Значение':cpu_data['Name'].strip()},
+    {'Показатель':'Ядра / логические процессоры','Значение':str(cpu_data['NumberOfCores'])+' / '+str(cpu_data['NumberOfLogicalProcessors'])},
+    {'Показатель':'Физическая память, КиБ','Значение':os_data['TotalVisibleMemorySize']},
+    {'Показатель':'Том и файловая система','Значение':disk_data['DeviceID']+' '+disk_data['FileSystem']},
+    {'Показатель':'Свободно на томе, байт','Значение':disk_data['FreeSpace']},
+]
 pages = {
     'os-version': ('Версия ОС и ресурсы компьютера',
         'Get-CimInstance Win32_OperatingSystem; Get-CimInstance Win32_Processor; Get-CimInstance Win32_LogicalDisk',
-        table(load('os.json'))+table(load('cpu.json'))+table(load('disk.json'))),
+        table(version_rows)),
     'os-processes': ('Запущенные процессы учебного стенда',
         'Get-CimInstance Win32_Process | Where-Object ExecutablePath -like <каталог стенда>', table(load('processes.json'))),
     'os-access': ('Права на учебные файлы и локальные порты',
