@@ -1,0 +1,56 @@
+From MAILER-DAEMON Tue Dec  8 13:53:42 2026
+From: =?utf-8?b?0KPRh9C10LHQvdGL0Lkg0YDRg9C60L7QstC+0LTQuNGC0LXQu9GM?= <teacher@example.test>
+To: =?utf-8?b?0JTRgNGD0LbQuNC90LjQvSDQkNGA0YHQtdC90LjQuQ==?= <student@example.test>
+Subject: =?utf-8?b?0J/Qu9Cw0L0g0YPRh9C10LHQvdC+0Lkg0L/RgNCw0LrRgtC40LrQuA==?=
+Date: Tue, 08 Dec 2026 09:01:00 +0000
+Message-ID: <practice-1@example.test>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============2082290617702338617=="
+
+--===============2082290617702338617==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+
+0J3QsNC/0YDQsNCy0LvRj9GOINC/0LvQsNC9INGD0YfQtdCx0L3QvtC5INC/0YDQsNC60YLQuNC6
+0LguINCk0LDQudC7INC/0YDQuNC70L7QttC10L0g0Log0L/QuNGB0YzQvNGDLgo=
+
+--===============2082290617702338617==
+Content-Type: text/plain
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="plan.txt"
+MIME-Version: 1.0
+
+0J/Qu9Cw0L0g0L/RgNCw0LrRgtC40LrQuAoxLiDQmNGB0YHQu9C10LTQvtCy0LDQvdC40LUg0J7Q
+oQoyLiDQn9C+0YfRgtC+0LLRi9C5INGB0YLQtdC90LQKMy4g0J/RgNC+0LLQtdGA0LrQsCDQuCDQ
+vtGC0YfRkdGCCg==
+
+--===============2082290617702338617==--
+
+From MAILER-DAEMON Tue Dec  8 13:53:42 2026
+From: =?utf-8?b?0KPRh9C10LHQvdGL0Lkg0YDRg9C60L7QstC+0LTQuNGC0LXQu9GM?= <teacher@example.test>
+To: =?utf-8?b?0JTRgNGD0LbQuNC90LjQvSDQkNGA0YHQtdC90LjQuQ==?= <student@example.test>
+Subject: =?utf-8?b?0JLRgdGC0YDQtdGH0LAg0L/QviDQv9GA0L7QtdC60YLRgw==?=
+Date: Tue, 08 Dec 2026 09:02:00 +0000
+Message-ID: <practice-2@example.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+
+0JrQvtC90YHRg9C70YzRgtCw0YbQuNGPINC/0L4g0L/QvtGH0YLQvtCy0L7QuSDRgdC40YHRgtC1
+0LzQtSDQvdCw0LfQvdCw0YfQtdC90LAg0L3QsCAxMCDQtNC10LrQsNCx0YDRjyDQsiAxNDowMC4g
+0KPRh9C10LHQvdGL0Lkg0L/RgNC40LzQtdGALgo=
+
+From MAILER-DAEMON Tue Dec  8 13:53:42 2026
+From: =?utf-8?b?0KPRh9C10LHQvdGL0Lkg0YDRg9C60L7QstC+0LTQuNGC0LXQu9GM?= <teacher@example.test>
+To: =?utf-8?b?0JTRgNGD0LbQuNC90LjQvSDQkNGA0YHQtdC90LjQuQ==?= <student@example.test>
+Subject: =?utf-8?b?0KHRgNC+0Log0YHQtNCw0YfQuCDQvtGC0YfRkdGC0LA=?=
+Date: Tue, 08 Dec 2026 09:03:00 +0000
+Message-ID: <practice-3@example.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+
+0J/RgNC+0YHRjNCx0LAg0L/QvtC00LPQvtGC0L7QstC40YLRjCDQvtGC0YfRkdGCINC4INC/0YDQ
+vtCy0LXRgNC40YLRjCDRgNC10LfQtdGA0LLQvdGD0Y4g0LrQvtC/0LjRji4g0KPRh9C10LHQvdC+
+0LUg0YPQstC10LTQvtC80LvQtdC90LjQtS4K
+
