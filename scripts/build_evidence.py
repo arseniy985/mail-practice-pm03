@@ -23,6 +23,10 @@ pages = {
         table(load('access-readable.json'))+table(load('network.json'))),
 }
 css = 'body{font:21px Arial;margin:25px;color:#18212b;background:white}h1{font-size:28px}p{line-height:1.35}table{border-collapse:collapse;width:100%;margin:18px 0;font-size:21px;table-layout:auto}td,th{border:1px solid #888;padding:8px;text-align:left;overflow-wrap:anywhere}th{background:#e8edf2}code{font-size:17px}footer{font-size:18px;color:#444;margin-top:22px}'
+css += 'pre{font:18px Consolas,monospace;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}'
+if (E/'git-commands.txt').exists():
+    pages['git-commands']=('Проверка Git и истории практики','Фактический вывод команд',
+        '<pre>'+html.escape((E/'git-commands.txt').read_text(encoding='utf-8-sig'))+'</pre>')
 chrome = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
 for name,(title,command,body) in pages.items():
     content = f'<!doctype html><meta charset="utf-8"><style>{css}</style><h1>{title}</h1><p>Учебная практика ПМ.03. Фактический вывод команд, 08.12.2026.</p><code>{html.escape(command)}</code>{body}<footer>Локальный просмотрщик результатов диагностики. Это не окно «Параметры Windows». Имена личных учётных записей скрыты.</footer>'

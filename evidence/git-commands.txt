@@ -1,0 +1,23 @@
+> git --version
+git version 2.44.0.windows.1
+> git config --local --get user.name
+Дружинин Арсений Юрьевич
+> git config --local --get user.email
+arseniydruzhinin985@gmail.com
+> git log --oneline --graph --all
+* e534dfd Добавлены полный отчёт, анализ, тест-кейсы и запуск учебного стенда
+*   a439c30 Объединены материалы анализа и диагностики стенда
+|\  
+| * 2f08041 Добавлены диагностика ОС и проверяемые снимки результатов команд
+|/  
+* 4ae9413 Зафиксированы реальные результаты стенда и исправлена переносимость данных
+* 0dc81e0 Подготовлены три учебных письма и контрольное вложение
+* 58a7636 Добавлены запуск локальной почты и сквозной сценарий проверки
+* 03b52a1 Добавлены описание практики и инструкция по развёртыванию
+> git status --short --branch
+## main...origin/main [ahead 1]
+> git remote -v
+origin	https://github.com/arseniy985/mail-practice-pm03.git (fetch)
+origin	https://github.com/arseniy985/mail-practice-pm03.git (push)
+> clone verification
+a439c30

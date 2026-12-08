@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><style>body{font:21px Arial;margin:25px;color:#18212b;background:white}h1{font-size:28px}p{line-height:1.35}table{border-collapse:collapse;width:100%;margin:18px 0;font-size:21px;table-layout:auto}td,th{border:1px solid #888;padding:8px;text-align:left;overflow-wrap:anywhere}th{background:#e8edf2}code{font-size:17px}footer{font-size:18px;color:#444;margin-top:22px}pre{font:18px Consolas,monospace;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>Проверка Git и истории практики</h1><p>Учебная практика ПМ.03. Фактический вывод команд, 08.12.2026.</p><code>Фактический вывод команд</code><pre>&gt; git --version
+git version 2.44.0.windows.1
+&gt; git config --local --get user.name
+Дружинин Арсений Юрьевич
+&gt; git config --local --get user.email
+arseniydruzhinin985@gmail.com
+&gt; git log --oneline --graph --all
+* e534dfd Добавлены полный отчёт, анализ, тест-кейсы и запуск учебного стенда
+*   a439c30 Объединены материалы анализа и диагностики стенда
+|\  
+| * 2f08041 Добавлены диагностика ОС и проверяемые снимки результатов команд
+|/  
+* 4ae9413 Зафиксированы реальные результаты стенда и исправлена переносимость данных
+* 0dc81e0 Подготовлены три учебных письма и контрольное вложение
+* 58a7636 Добавлены запуск локальной почты и сквозной сценарий проверки
+* 03b52a1 Добавлены описание практики и инструкция по развёртыванию
+&gt; git status --short --branch
+## main...origin/main [ahead 1]
+&gt; git remote -v
+origin	https://github.com/arseniy985/mail-practice-pm03.git (fetch)
+origin	https://github.com/arseniy985/mail-practice-pm03.git (push)
+&gt; clone verification
+a439c30
+</pre><footer>Локальный просмотрщик результатов диагностики. Это не окно «Параметры Windows». Имена личных учётных записей скрыты.</footer>
